@@ -1,0 +1,10 @@
+<div class="container">
+    <div><a href="/article/add">添加文章</a></div>
+    <div th:each="a:${pageInfo.list}" class="mt-4 p-5 bg-primary text-white rounded">
+        <h3 th:text="${a.title}">菜鸟教程</h3>
+        <p th:text="${a.content}">学的不仅是技术，更是梦想！！！</p>
+        <img th:src="@{${a.titlepic}}" alt="图片加载失败" style="width: 100px; height: auto;">
+        <a th:href="@{'/article/download?filename=' + ${a.video}}" class="btn btn-primary">下载视频</a>
+    </div>
+    <div th:replace="paging :: pageAdminNav(${pageInfo})"></div>
+</div>
